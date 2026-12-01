@@ -1,0 +1,142 @@
+[
+  {
+    "id": "P01",
+    "category": "Coding",
+    "title": "Production-ready REST API",
+    "level": "Advanced",
+    "prompt": "Act as a staff backend engineer. Design a production-ready REST API for a multi-tenant task management platform. Include resource model, endpoints, authentication and authorization, pagination, validation, idempotency, error format, rate limits, observability, and versioning. State assumptions and explain important trade-offs."
+  },
+  {
+    "id": "P02",
+    "category": "Coding",
+    "title": "Refactor for maintainability",
+    "level": "Advanced",
+    "prompt": "Review the following code and propose a refactor that improves readability, testability, performance, and separation of concerns without changing behavior. First identify risks, then provide the revised code, and finish with a migration checklist. Code: [PASTE CODE]"
+  },
+  {
+    "id": "P03",
+    "category": "Coding",
+    "title": "SQL query and indexing strategy",
+    "level": "Intermediate",
+    "prompt": "Given a system with users, orders, and order_items tables, design an efficient SQL query for monthly revenue by customer segment. Explain join strategy, indexes, query-plan risks, handling of refunds, and how you would validate performance on a large dataset."
+  },
+  {
+    "id": "P04",
+    "category": "Coding",
+    "title": "Accessible responsive component",
+    "level": "Intermediate",
+    "prompt": "Build a responsive, accessible pricing comparison component using semantic HTML, CSS, and vanilla JavaScript. Include keyboard navigation, visible focus states, reduced-motion support, mobile layout, and clear empty/error states. Explain the accessibility decisions."
+  },
+  {
+    "id": "P05",
+    "category": "Coding",
+    "title": "System design under load",
+    "level": "Advanced",
+    "prompt": "Design a notification delivery system expected to process 5 million events per day with burst traffic. Cover architecture, queues, retries, deduplication, delivery preferences, dead-letter handling, data retention, monitoring, and failure recovery. Identify bottlenecks and trade-offs."
+  },
+  {
+    "id": "P06",
+    "category": "Coding",
+    "title": "Unit test strategy",
+    "level": "Intermediate",
+    "prompt": "Create a comprehensive unit and integration test plan for a payment calculation module. Include boundary cases, rounding, currency precision, invalid input, concurrency, mocks versus real dependencies, test data, and examples in a common testing framework."
+  },
+  {
+    "id": "P07",
+    "category": "Coding",
+    "title": "Data transformation pipeline",
+    "level": "Intermediate",
+    "prompt": "Write a robust data transformation pipeline that reads newline-delimited JSON, validates records, normalizes timestamps, removes duplicates, and reports rejected rows. Include streaming behavior, memory constraints, clear errors, and tests."
+  },
+  {
+    "id": "P08",
+    "category": "Marketing",
+    "title": "Positioning and messaging framework",
+    "level": "Advanced",
+    "prompt": "Act as a senior product marketing strategist. Create a positioning framework for [PRODUCT] targeting [AUDIENCE]. Include category, ideal customer profile, core pain, differentiated value, proof points, competitive alternatives, one-sentence positioning, and three message pillars. Avoid unsupported claims."
+  },
+  {
+    "id": "P09",
+    "category": "Marketing",
+    "title": "Launch campaign concept",
+    "level": "Intermediate",
+    "prompt": "Develop a 3-week launch campaign for [PRODUCT] with a [BUDGET] budget. Define campaign objective, audience segments, channel mix, weekly themes, content deliverables, calls to action, KPIs, and a simple experiment plan. Make assumptions explicit."
+  },
+  {
+    "id": "P10",
+    "category": "Marketing",
+    "title": "Landing page conversion audit",
+    "level": "Advanced",
+    "prompt": "Audit this landing page copy for conversion: [PASTE COPY]. Identify message clarity issues, audience mismatch, friction, weak proof, and CTA problems. Then rewrite the hero section and propose five prioritized experiments with measurable success criteria."
+  },
+  {
+    "id": "P11",
+    "category": "Marketing",
+    "title": "SEO content brief",
+    "level": "Intermediate",
+    "prompt": "Create an SEO content brief for the topic [TOPIC] aimed at [AUDIENCE]. Include search intent, reader questions, suggested title and H1, outline, entities to cover, internal-link opportunities, factual checks, and a useful meta description. Do not invent search-volume data."
+  },
+  {
+    "id": "P12",
+    "category": "Marketing",
+    "title": "Social content system",
+    "level": "Beginner",
+    "prompt": "Build a 14-day social media content calendar for [BRAND] on [PLATFORM]. Provide a distinct idea, hook, format, key message, and CTA for each day. Balance education, trust, community, and conversion; avoid repetitive generic posts."
+  },
+  {
+    "id": "P13",
+    "category": "Marketing",
+    "title": "Customer interview synthesis",
+    "level": "Intermediate",
+    "prompt": "Analyze these customer interview notes: [PASTE NOTES]. Cluster recurring needs, pains, workarounds, objections, and desired outcomes. Separate direct evidence from interpretation, include representative paraphrases, and recommend the next five research questions."
+  },
+  {
+    "id": "P14",
+    "category": "Marketing",
+    "title": "Email nurture sequence",
+    "level": "Intermediate",
+    "prompt": "Write a 5-email nurture sequence for [PRODUCT] aimed at [AUDIENCE]. For each email provide subject line, preview text, purpose, concise body, one CTA, and the behavioral trigger or delay. Keep the tone useful rather than pushy."
+  },
+  {
+    "id": "P15",
+    "category": "Debugging",
+    "title": "Root-cause analysis",
+    "level": "Advanced",
+    "prompt": "Act as a senior debugging engineer. Analyze the symptoms, logs, and code below: [PASTE DETAILS]. List the most likely root causes ranked by probability, explain the evidence for and against each, propose safe diagnostic steps, and provide a minimal fix with regression tests."
+  },
+  {
+    "id": "P16",
+    "category": "Debugging",
+    "title": "Intermittent production failure",
+    "level": "Advanced",
+    "prompt": "A service fails intermittently under production traffic but passes local tests. Create a systematic investigation plan covering reproduction, telemetry, race conditions, resource exhaustion, dependency behavior, timeouts, and deployment changes. Prioritize low-risk actions and define evidence that would confirm each hypothesis."
+  },
+  {
+    "id": "P17",
+    "category": "Debugging",
+    "title": "Frontend performance diagnosis",
+    "level": "Intermediate",
+    "prompt": "Diagnose a frontend page with slow first load and interaction delays. Explain how to measure Core Web Vitals, inspect network and main-thread activity, identify render-blocking resources, and prioritize fixes. Provide a before/after validation checklist."
+  },
+  {
+    "id": "P18",
+    "category": "Debugging",
+    "title": "API integration failure",
+    "level": "Intermediate",
+    "prompt": "Debug an API integration that intermittently returns 401, 429, and 5xx responses. Explain how to distinguish authentication, rate-limit, and server failures; design retry/backoff behavior; preserve idempotency; and log useful diagnostics without exposing secrets."
+  },
+  {
+    "id": "P19",
+    "category": "Debugging",
+    "title": "Memory leak investigation",
+    "level": "Advanced",
+    "prompt": "A long-running Node.js process steadily increases memory usage. Provide a disciplined investigation workflow using heap snapshots, allocation profiling, GC metrics, and load reproduction. Explain common leak patterns and how to prove the fix."
+  },
+  {
+    "id": "P20",
+    "category": "Debugging",
+    "title": "Explain and fix a failing test",
+    "level": "Beginner",
+    "prompt": "Review this failing test and implementation: [PASTE TEST AND CODE]. Explain the failure in plain language, identify whether the test or implementation is wrong, suggest the smallest correct fix, and add one regression test for the underlying edge case."
+  }
+]

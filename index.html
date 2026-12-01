@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d18" />
+  <meta name="description" content="AI-Cloude-Models-test — compare, benchmark and estimate the cost of AI models in one workspace." />
+  <title>AI-Cloude-Models-test — Model Intelligence Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="AI Cloud Models home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><b>AI CLOUD</b><small>MODEL LAB</small></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-view="benchmark"><span class="nav-icon">⌁</span> Benchmark lab <span class="nav-count">10</span></button>
+        <button class="nav-item" data-view="prompts"><span class="nav-icon">▤</span> Prompt library</button>
+        <button class="nav-item" data-view="cost"><span class="nav-icon">＄</span> Cost calculator</button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span> Model settings</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="status-card">
+          <div class="status-head"><span class="live-dot"></span> LOCAL WORKSPACE</div>
+          <p>Your API keys stay in this browser session. Nothing is sent to a project server.</p>
+          <button class="text-button" data-view="settings">Configure models <span>↗</span></button>
+        </div>
+        <div class="sidebar-foot"><span class="mini-mark">AC</span> AI-Cloude-Models-test <span class="version">v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="mini-mark">AC</span> AI CLOUD</div>
+        <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="pageCrumb">Overview</b></div>
+        <div class="top-actions">
+          <span class="privacy-pill"><span class="live-dot"></span> Client-side mode</span>
+          <button class="icon-button" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">☼</button>
+          <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="page-heading">
+          <div><div class="eyebrow">MODEL INTELLIGENCE / 01</div><h1>Model overview<span class="accent-dot">.</span></h1><p class="subheading">One workspace. Three models. Evidence over assumptions.</p></div>
+          <div class="heading-actions"><span class="date-chip" id="todayLabel">LIVE SESSION</span><button class="button button-primary" data-view="settings">＋ Connect models</button></div>
+        </div>
+
+        <div class="hero-strip">
+          <div class="hero-copy"><div class="hero-kicker"><span class="live-dot"></span> YOUR AI CONTROL ROOM</div><h2>Find the right model<br><em>for the right workload.</em></h2><p>Compare real responses, measure latency, inspect token usage and understand the cost before you ship.</p><button class="button button-light" data-view="benchmark">Launch benchmark <span>→</span></button></div>
+          <div class="hero-visual" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-core">AI<span>×</span>3</div><div class="visual-label label-a">QUALITY</div><div class="visual-label label-b">LATENCY</div><div class="visual-label label-c">COST</div></div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">LIVE CONFIGURATION</div><h2>Your model lineup</h2></div><span class="muted-note">Up to 3 concurrent model slots</span></div>
+        <div class="model-grid" id="dashboardModels"></div>
+
+        <div class="lower-grid">
+          <div class="panel quick-panel"><div class="panel-title"><div><div class="eyebrow">QUICK ACTION</div><h3>Run a side-by-side test</h3></div><span class="panel-icon">↗</span></div><p>Send one prompt to all configured models and inspect their answers in a unified comparison view.</p><button class="button button-primary" data-view="dashboard" id="quickCompare">Open comparison <span>→</span></button></div>
+          <div class="panel insight-panel"><div class="eyebrow">BENCHMARK SNAPSHOT</div><h3 id="lastRunTitle">No benchmark yet</h3><p id="lastRunText">Run the 10-task benchmark to create your first performance snapshot.</p><button class="text-button" data-view="benchmark">Go to benchmark <span>→</span></button></div>
+        </div>
+
+        <div class="section-heading compare-heading"><div><div class="eyebrow">INTERACTIVE PLAYGROUND</div><h2>Three-model comparison</h2></div><span class="muted-note">Same prompt · parallel requests</span></div>
+        <div class="panel compare-panel">
+          <label class="field-label" for="comparePrompt">YOUR TEST PROMPT</label>
+          <textarea id="comparePrompt" rows="3" placeholder="Example: Design a scalable REST API for a task management app. Explain the architecture and trade-offs."></textarea>
+          <div class="compare-toolbar"><div class="hint-text">Responses are sent directly to each provider from your browser.</div><button class="button button-primary" id="runCompare">Run comparison <span>→</span></button></div>
+          <div class="results-grid" id="compareResults"><div class="empty-state"><span>✳</span><b>Waiting for your prompt</b><small>Configure at least one model, then run a comparison.</small></div></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-benchmark">
+        <div class="page-heading"><div><div class="eyebrow">EVALUATION SUITE / 02</div><h1>Benchmark lab<span class="accent-dot">.</span></h1><p class="subheading">A repeatable 10-task evaluation across your connected models.</p></div><div class="heading-actions"><span class="date-chip">10 STANDARDIZED TASKS</span></div></div>
+        <div class="benchmark-intro">
+          <div><div class="eyebrow">HOW SCORING WORKS</div><h2>Measure what matters.</h2><p>Each model receives the same ten prompts. We report measured latency and provider-reported token usage, then calculate a transparent heuristic score. The quality proxy is not an expert judge: review outputs and use the manual rating control to add your own assessment.</p></div>
+          <div class="score-legend"><div><b>40%</b><span>Quality proxy</span></div><div><b>30%</b><span>Speed</span></div><div><b>20%</b><span>Cost efficiency</span></div><div><b>10%</b><span>Token efficiency</span></div></div>
+        </div>
+        <div class="panel benchmark-controls"><div><div><div class="eyebrow">TEST CONFIGURATION</div><h3>Ready to evaluate?</h3><p class="muted-note">Only configured model slots will be included. Each benchmark can make up to 30 API calls.</p></div></div><div class="benchmark-actions"><button class="button button-secondary" id="downloadBenchmark" disabled>↓ Export CSV</button><button class="button button-primary" id="runBenchmark">Run 10-task benchmark <span>→</span></button></div><div class="progress-wrap" id="benchmarkProgress" hidden><div class="progress-meta"><span id="progressLabel">Preparing benchmark…</span><b id="progressPercent">0%</b></div><div class="progress-track"><div id="progressBar"></div></div></div></div>
+        <div class="section-heading"><div><div class="eyebrow">RESULTS</div><h2>Performance ranking</h2></div><span class="muted-note" id="benchmarkTimestamp">No run recorded</span></div>
+        <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>RANK / MODEL</th><th>FINAL SCORE</th><th>AVG. LATENCY</th><th>AVG. TOKENS</th><th>EST. COST</th><th>QUALITY PROXY</th></tr></thead><tbody id="rankingBody"><tr><td colspan="6" class="table-empty">Your benchmark results will appear here.</td></tr></tbody></table></div></div>
+        <div class="section-heading"><div><div class="eyebrow">TASK-LEVEL EVIDENCE</div><h2>Run details</h2></div></div>
+        <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>TASK</th><th>MODEL</th><th>LATENCY</th><th>TOKENS</th><th>COST</th><th>QUALITY</th><th>OUTPUT</th></tr></thead><tbody id="detailBody"><tr><td colspan="7" class="table-empty">No task-level data yet.</td></tr></tbody></table></div></div>
+        <p class="footnote">Scoring note: quality proxy checks response completeness and task-relevant signals; it does not establish factual correctness. Cost uses the per-million-token rates you configure. Provider usage fields are used when available; otherwise token counts are estimated from text length.</p>
+      </section>
+
+      <section class="view" id="view-prompts">
+        <div class="page-heading"><div><div class="eyebrow">PROMPT ENGINEERING / 03</div><h1>Prompt library<span class="accent-dot">.</span></h1><p class="subheading">A curated starting point for repeatable, high-signal model tests.</p></div><span class="date-chip">20 PROFESSIONAL PROMPTS</span></div>
+        <div class="library-toolbar"><div class="search-wrap"><span>⌕</span><input type="search" id="promptSearch" placeholder="Search prompts, skills or keywords…" /></div><div class="filter-tabs" id="promptFilters"><button class="filter-tab active" data-filter="all">All prompts <span>20</span></button><button class="filter-tab" data-filter="Coding">Coding</button><button class="filter-tab" data-filter="Marketing">Marketing</button><button class="filter-tab" data-filter="Debugging">Debugging</button></div></div>
+        <div class="prompt-grid" id="promptGrid"></div>
+      </section>
+
+      <section class="view" id="view-cost">
+        <div class="page-heading"><div><div class="eyebrow">UNIT ECONOMICS / 04</div><h1>Cost calculator<span class="accent-dot">.</span></h1><p class="subheading">Model your spend before usage becomes a surprise.</p></div><span class="date-chip">USD ESTIMATES</span></div>
+        <div class="calculator-layout">
+          <div class="panel calculator-inputs"><div class="eyebrow">USAGE ASSUMPTIONS</div><h3>Estimate a workload</h3><label class="field-label" for="inputTokens">INPUT TOKENS</label><input type="number" id="inputTokens" min="0" value="100000" />
+            <label class="field-label" for="outputTokens">OUTPUT TOKENS</label><input type="number" id="outputTokens" min="0" value="50000" />
+            <label class="field-label" for="requestsCount">REQUESTS PER MONTH</label><input type="number" id="requestsCount" min="1" value="1000" />
+            <div class="calc-note">Rates are editable in Model settings and should be verified against each provider's current pricing page.</div>
+            <button class="button button-primary full-width" id="calculateCosts">Calculate estimates <span>→</span></button></div>
+          <div class="cost-results" id="costResults"><div class="panel cost-empty"><span class="big-symbol">$</span><h3>Your cost breakdown starts here.</h3><p>Configure input/output prices per 1M tokens for each model, then calculate your estimated monthly spend.</p></div></div>
+        </div>
+        <div class="footnote">Estimates exclude provider-specific caching, batch discounts, tool calls, image/audio tokens, taxes, and any minimum charges. Actual invoices may differ.</div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-heading"><div><div class="eyebrow">CONNECTIONS / 05</div><h1>Model settings<span class="accent-dot">.</span></h1><p class="subheading">Connect up to three providers. Credentials remain local to this session.</p></div><span class="date-chip">BYOK · BRING YOUR OWN KEY</span></div>
+        <div class="security-banner"><span class="security-icon">⌑</span><div><b>Browser-only credential handling</b><p>Keys are kept in JavaScript memory for this tab session and are never written to localStorage, cookies, or project files. Requests go directly to the provider. Use this on a trusted device and review provider CORS policies.</p></div></div>
+        <div class="settings-grid" id="settingsGrid"></div>
+        <div class="settings-footer"><button class="button button-secondary" id="clearKeys">Clear API keys</button><button class="button button-primary" id="saveSettings">Apply configuration <span>→</span></button></div>
+        <p class="footnote">This static GitHub Pages app has no server-side proxy. Your provider must allow browser-origin requests (CORS). Do not use this architecture for shared production deployments where users should not enter provider credentials in a browser.</p>
+      </section>
+
+      <footer class="main-footer"><span>AI-CLOUDE-MODELS-TEST <i>•</i> OPEN SOURCE MODEL INTELLIGENCE</span><span>Built for curious developers <b>✳</b></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
